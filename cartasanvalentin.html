@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DearDani💌</title>
+
+  <style>
+    :root{
+      --pad: 18px;
+      --paper: #fffaf0;
+      --ink: rgba(20,20,20,.92);
+    }
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+
+      /* ✅ para que timeline no se corte */
+      overflow-x:hidden;
+      overflow-y:auto;
+
+      background:
+        radial-gradient(1200px 700px at 18% 12%, #ffd6e8, transparent 60%),
+        radial-gradient(1200px 700px at 82% 28%, #d7fff1, transparent 60%),
+        linear-gradient(180deg, #fff, #fff7fb);
+    }
+
+    /* ===== Pantallas ===== */
+    .screen{
+      position: absolute;
+      inset: 0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events:none;
+      transition: opacity .45s ease, transform .45s ease;
+    }
+    .screen.active{
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events:auto;
+    }
+
+    /* ===== Botón sonido ===== */
+    .soundBtn{
+      position: fixed;
+      right: 14px;
+      top: 14px;
+      z-index: 99;
+      border: 1px solid rgba(0,0,0,.12);
+      background: rgba(255,255,255,.65);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select:none;
+    }
+
+    /* ===== INTRO ===== */
+    .introWrap{ width: min(820px, 100%); text-align:center; }
+    .introTitle{
+      font-size: clamp(28px, 6vw, 48px);
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+    }
+    .introSub{
+      margin: 0 auto 18px;
+      max-width: 520px;
+      opacity: .78;
+      line-height: 1.55;
+      font-size: clamp(14px, 3.8vw, 16px);
+    }
+    .heartStage{
+      height: 180px;
+      position: relative;
+      margin: 10px auto 18px;
+      width: min(520px, 100%);
+    }
+    .orbital{
+      position:absolute;
+      left:50%; top:50%;
+      width: 18px; height:18px;
+      border-radius: 999px;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,.22);
+      filter: blur(.2px);
+      animation: orbit 2.4s ease-in-out infinite;
+    }
+    .orbital:nth-child(2){ animation-delay: .15s; opacity:.7; }
+    .orbital:nth-child(3){ animation-delay: .3s; opacity:.5; }
+    @keyframes orbit{
+      0%   { transform: translate(-50%,-50%) translateX(-120px) translateY(0) scale(.9); opacity:.2; }
+      40%  { transform: translate(-50%,-50%) translateX(0) translateY(-40px) scale(1.2); opacity:.9; }
+      75%  { transform: translate(-50%,-50%) translateX(120px) translateY(0) scale(.95); opacity:.3; }
+      100% { transform: translate(-50%,-50%) translateX(-120px) translateY(0) scale(.9); opacity:.2; }
+    }
+    .bigHeart{
+      position:absolute;
+      left:50%; top:50%;
+      transform: translate(-50%,-50%);
+      font-size: 72px;
+      animation: pulse 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 14px 30px rgba(0,0,0,.18));
+      user-select:none;
+    }
+    @keyframes pulse{
+      0%,100%{ transform: translate(-50%,-50%) scale(1); }
+      50%{ transform: translate(-50%,-50%) scale(1.08); }
+    }
+
+    .primary{
+      border:none;
+      border-radius: 999px;
+      padding: 12px 16px;
+      min-height: 48px;
+      font-weight: 900;
+      cursor:pointer;
+      box-shadow: 0 18px 45px rgba(0,0,0,.16);
+      background: linear-gradient(180deg, #ff5aa8, #ff2b83);
+      color: #fff;
+      user-select:none;
+    }
+    .ghost{
+      border:none;
+      border-radius: 999px;
+      padding: 12px 16px;
+      min-height: 48px;
+      font-weight: 900;
+      cursor:pointer;
+      box-shadow: 0 14px 30px rgba(0,0,0,.14);
+      background: rgba(0,0,0,.82);
+      color:#fff;
+      user-select:none;
+    }
+    .hint{ margin-top: 10px; font-size: 12px; opacity: .75; }
+
+    /* ===== CARTA ===== */
+    .letter{
+      width: min(760px, 100%);
+      background: var(--paper);
+      border: 1px solid rgba(0,0,0,.10);
+      border-radius: 14px;
+      box-shadow: 0 26px 80px rgba(0,0,0,.18), 0 2px 0 rgba(0,0,0,.06);
+      overflow: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(1200px 600px at 30% 0%, rgba(255,210,230,.35), transparent 60%),
+        repeating-linear-gradient(to bottom, rgba(0,0,0,.03) 0px, rgba(0,0,0,.03) 1px, transparent 1px, transparent 26px);
+    }
+    .letter::after{
+      content:"";
+      position:absolute;
+      right: 0; top: 0;
+      width: 86px; height: 86px;
+      background: linear-gradient(135deg, rgba(0,0,0,.08), rgba(0,0,0,0) 60%);
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+      opacity: .28;
+      pointer-events:none;
+    }
+    .stamp{
+      position:absolute;
+      left: 18px;
+      top: 18px;
+      font-size: 22px;
+      transform: rotate(-10deg);
+      opacity: .85;
+      user-select:none;
+    }
+    .letterHeader{ padding: 22px 22px 10px; text-align:center; }
+    .letterHeader h1{
+      margin: 0 0 6px;
+      font-size: clamp(22px, 5vw, 34px);
+      letter-spacing: -0.02em;
+    }
+    .letterHeader p{ margin:0; opacity:.78; font-size: 14px; }
+
+    .photoSticker{
+      position: absolute;
+      right: 20px;
+      bottom: 96px;
+      width: 140px;
+      aspect-ratio: 1/1;
+      background: #fff;
+      padding: 8px;
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.22), 0 3px 8px rgba(0,0,0,.12);
+      transform: rotate(4deg);
+      z-index: 2;
+      border: 1px solid rgba(0,0,0,.08);
+      user-select:none;
+    }
+    .photoSticker::before{
+      content:"";
+      position:absolute;
+      left: 18px;
+      top: -10px;
+      width: 70px;
+      height: 18px;
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 10px;
+      transform: rotate(-6deg);
+      box-shadow: 0 10px 22px rgba(0,0,0,.12);
+      opacity: .9;
+    }
+    .photoSticker img{
+      width:100%; height:100%;
+      object-fit: cover;
+      border-radius: 8px;
+      display:block;
+      filter: contrast(1.02) saturate(1.05);
+    }
+    @media (max-width: 520px){
+      .photoSticker{ width: 108px; right: 14px; bottom: 116px; }
+    }
+
+    .letterBody{ padding: 10px 26px 10px; }
+    .letterBody .text{
+      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+      font-size: clamp(15px, 4vw, 18px);
+      line-height: 1.75;
+      letter-spacing: 0.01em;
+      margin: 0 0 10px;
+      white-space: pre-wrap;
+    }
+    .signature{
+      margin-top: 6px;
+      font-style: italic;
+      opacity: .85;
+      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+    }
+    .ctaRow{
+      display:flex;
+      gap: 10px;
+      justify-content:center;
+      padding: 6px 22px 16px;
+      flex-wrap: wrap;
+    }
+    .tiny{
+      text-align:center;
+      font-size: 12px;
+      opacity: .7;
+      padding: 0 22px 18px;
+      user-select:none;
+    }
+
+    /* ===== JUEGO ===== */
+    .game{ position:relative; width: 100%; height: 100svh; }
+    .instruction{
+      position:absolute; left:50%; top:22px; transform:translateX(-50%);
+      padding:10px 14px; border-radius:999px;
+      background: rgba(255,255,255,.55);
+      border:1px solid rgba(0,0,0,.08);
+      backdrop-filter: blur(10px);
+      font-weight:650; font-size:14px;
+      user-select:none;
+    }
+    .playfield{ position:absolute; inset:0; }
+
+    /* ✅ pantalla loca */
+    .playfield.crazy{
+      animation: crazyShake 220ms ease-in-out infinite;
+    }
+    @keyframes crazyShake{
+      0%{ transform: translate(0,0) rotate(0deg); }
+      20%{ transform: translate(-3px, 2px) rotate(-0.5deg); }
+      40%{ transform: translate(4px, -2px) rotate(0.6deg); }
+      60%{ transform: translate(-5px, -1px) rotate(-0.7deg); }
+      80%{ transform: translate(3px, 3px) rotate(0.5deg); }
+      100%{ transform: translate(0,0) rotate(0deg); }
+    }
+
+    .punch{
+      position:absolute; left:50%; top:84px; transform:translateX(-50%);
+      width:min(520px, calc(100vw - 32px));
+      text-align:center;
+      font-weight:850;
+      letter-spacing:-0.02em;
+      padding:10px 14px;
+      border-radius:16px;
+      background: rgba(255,255,255,.65);
+      border:1px solid rgba(0,0,0,.08);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.10);
+      user-select:none;
+    }
+
+    .orb{
+      position:absolute;
+      border:none;
+      border-radius:999px;
+      cursor:pointer;
+      touch-action: manipulation;
+      user-select:none;
+      display: grid;
+      place-items: center;
+
+      --c1:#ff5aa8; --c2:#ff2b83;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.9), rgba(255,255,255,0) 35%),
+        linear-gradient(180deg, var(--c1), var(--c2));
+      box-shadow:
+        0 18px 40px rgba(0,0,0,.18),
+        inset 0 2px 0 rgba(255,255,255,.35);
+
+      transition: left .22s ease, top .22s ease, width .22s ease, height .22s ease, transform .12s ease, filter .2s ease;
+      overflow: visible;
+    }
+    .orb:active{ transform: scale(.98); }
+    .orb.redFav{ --c1:#ff4b4b; --c2:#d8002f; }
+    .orb.blueFav{ --c1:#3aa0ff; --c2:#1f45ff; }
+
+    .orb.broken{
+      filter: grayscale(.12) contrast(1.02);
+      box-shadow: 0 12px 26px rgba(0,0,0,.18);
+    }
+    .orb.broken::before{
+      content:"";
+      position:absolute;
+      inset: -6px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,.65), transparent 42%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.55) 0 2px, transparent 2px 10px),
+        linear-gradient(180deg, rgba(0,0,0,.14), rgba(0,0,0,.04));
+      mix-blend-mode: overlay;
+      opacity: .55;
+      pointer-events:none;
+    }
+
+    @keyframes pop{ 0%{transform:scale(.85)} 60%{transform:scale(1.08)} 100%{transform:scale(1)} }
+    @keyframes wiggle{
+      0%{transform:rotate(0deg)}
+      20%{transform:rotate(-8deg)}
+      40%{transform:rotate(8deg)}
+      60%{transform:rotate(-6deg)}
+      80%{transform:rotate(6deg)}
+      100%{transform:rotate(0deg)}
+    }
+    @keyframes shake{
+      0%,100%{transform:translateX(0)}
+      20%{transform:translateX(-6px)}
+      40%{transform:translateX(6px)}
+      60%{transform:translateX(-4px)}
+      80%{transform:translateX(4px)}
+    }
+    .orb.pop{ animation: pop .28s ease; }
+    .orb.wiggle{ animation: wiggle .45s ease; }
+    .orb.shake{ animation: shake .35s ease; }
+
+    .spark{
+      position:absolute;
+      width: 10px; height:10px;
+      border-radius:999px;
+      pointer-events:none;
+      opacity:.9;
+      filter: blur(.2px);
+      animation: spark .55s ease forwards;
+    }
+    @keyframes spark{
+      from{ transform: translate(0,0) scale(1); opacity:.9; }
+      to{ transform: translate(var(--dx), var(--dy)) scale(.25); opacity:0; }
+    }
+
+    .shard{
+      position:absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(0,0,0,.12)),
+                  linear-gradient(180deg, var(--c1), var(--c2));
+      box-shadow: 0 10px 22px rgba(0,0,0,.14);
+      opacity: 0;
+      animation: shardFly 650ms ease forwards;
+      pointer-events:none;
+    }
+    @keyframes shardFly{
+      0%{ transform: translate(0,0) rotate(0deg) scale(.9); opacity: 1; }
+      100%{ transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.55); opacity: 0; }
+    }
+
+    .final{
+      position:absolute;
+      left:50%; top:55%;
+      transform: translate(-50%,-50%);
+      text-align:center;
+      width: min(520px, calc(100vw - 32px));
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.08);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 55px rgba(0,0,0,.16);
+    }
+    .finalText{
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      user-select:none;
+    }
+
+    /* ===== TIMELINE ===== */
+    #sTimeline{
+      align-items: flex-start;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+    .timelineWrap{
+      width: min(880px, 100%);
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 26px 80px rgba(0,0,0,.16);
+      padding: 18px;
+      position: relative;
+      overflow: auto;
+      max-height: calc(100svh - 32px);
+      -webkit-overflow-scrolling: touch;
+    }
+    .timelineWrap h2{
+      margin: 6px 0 10px;
+      text-align:center;
+      letter-spacing: -0.02em;
+      font-size: clamp(20px, 4.8vw, 28px);
+    }
+    .timelineWrap .sub{
+      text-align:center;
+      margin: 0 auto 16px;
+      opacity: .78;
+      max-width: 560px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .timeline{
+      position: relative;
+      padding: 8px 6px 8px 18px;
+    }
+    .timeline::before{
+      content:"";
+      position:absolute;
+      left: 22px;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, rgba(255,90,168,.65), rgba(58,160,255,.65));
+      box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    }
+
+    .event{
+      position: relative;
+      margin: 14px 0;
+      padding-left: 42px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: rise .55s ease forwards;
+    }
+    .event:nth-child(1){ animation-delay: .05s; }
+    .event:nth-child(2){ animation-delay: .12s; }
+    .event:nth-child(3){ animation-delay: .19s; }
+    .event:nth-child(4){ animation-delay: .26s; }
+    .event:nth-child(5){ animation-delay: .33s; }
+    .event:nth-child(6){ animation-delay: .40s; }
+    @keyframes rise{ to{ opacity: 1; transform: translateY(0); } }
+
+    .dot{
+      position:absolute;
+      left: 15px;
+      top: 12px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.85), rgba(255,255,255,0) 40%),
+                  linear-gradient(180deg, #ff5aa8, #ff2b83);
+      box-shadow: 0 14px 30px rgba(0,0,0,.14);
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    .card{
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 18px;
+      padding: 12px 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.10);
+    }
+    .date{ font-size: 12px; opacity: .72; margin-bottom: 6px; font-weight: 700; }
+    .title{ font-weight: 900; letter-spacing: -0.01em; margin-bottom: 6px; }
+    .desc{ opacity: .85; line-height: 1.45; font-size: 14px; }
+
+    .media{
+      margin: 10px 0 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 14px 30px rgba(0,0,0,.10);
+      background: rgba(0,0,0,.04);
+    }
+    .media img{
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display:block;
+    }
+    @media (max-width: 520px){
+      .media img{ height: 160px; }
+    }
+
+    .timelineCta{
+      display:flex;
+      justify-content:center;
+      margin-top: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+
+<body>
+  <button class="soundBtn" id="soundBtn">🔇</button>
+
+  <!-- INTRO -->
+  <section class="screen active" id="sIntro">
+    <div class="introWrap">
+      <div class="heartStage">
+        <div class="orbital"></div>
+        <div class="orbital"></div>
+        <div class="orbital"></div>
+        <div class="bigHeart">💖</div>
+      </div>
+      <h1 class="introTitle">Tengo algo para ti</h1>
+      <p class="introSub">
+        Está hecho con mucho amor, un poquito de risa… y un montón de cariño.
+      </p>
+      <button class="primary" id="btnIntro">Empezar</button>
+      <div class="hint">Tip: al tocar “Empezar” se activa la música (en celular lo requiere).</div>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section class="screen" id="sLetter">
+    <article class="letter">
+      <div class="stamp">💌</div>
+
+      <div class="letterHeader">
+        <h1>Para ti 💘</h1>
+        <p>Déjame decirte algo.</p>
+      </div>
+
+      <div class="letterBody">
+        <p class="text">
+¿Sabes algo?,Me siento orgulloso de ti
+Te amo demasiado, esos ojitos marrones, esos dientitos de coneja
+esa personalidad tan hermosa y ese buen corazon, nadie y enserio nadie,
+lo va a reemplazar
+
+Hoy quiero darte algo que se quede guardado,
+algo nuestro, hecho con lo que más me gusta:
+tiempo + detalles + un poquito de mí.
+
+¿Lista? 😌
+        </p>
+
+        <p class="signature">— Con amor, Tu cagón Favorito</p>
+      </div>
+
+      <div class="photoSticker">
+        <img src="http://oport.mx/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-12-at-3.34.34-PM.jpeg" alt="Nosotros">
+      </div>
+
+      <div class="ctaRow">
+        <button class="primary" id="btnToGame">Ayyyyyy oraaaaaaa 😳</button>
+        <button class="ghost" id="btnToGame2">¡No quiero!</button>
+      </div>
+
+      <div class="tiny">
+      </div>
+    </article>
+  </section>
+
+  <!-- JUEGO -->
+  <section class="screen" id="sGame">
+    <main class="game">
+      <div class="instruction" id="instruction">Toca el círculo</div>
+
+      <div class="playfield" id="playfield">
+        <div class="punch" id="punch" hidden></div>
+        <button class="orb" id="orb" aria-label="círculo"></button>
+
+        <div class="final" id="final" hidden>
+          <div class="finalText" id="finalText">
+            ashhhh rompiste el botón 😒<br/>da click al siguiente
+          </div>
+          <button class="primary" id="nextBtn">Siguiente ➜</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="screen" id="sTimeline">
+    <div class="timelineWrap">
+      <h2>Nuestra línea del tiempo 💙</h2>
+      <p class="sub">Desliza para ver todo. Cambia los <b>src</b> por tus imágenes (t1.jpg, t2.jpg...).</p>
+
+      <div class="timeline" id="timeline">
+        <div class="event">
+          <div class="dot"></div>
+          <div class="card">
+            <div class="date">📍 Fecha 1</div>
+            <div class="title">¿Recuerdas cuando nos conocimos?</div>
+            <div class="media"><img src="http://oport.mx/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-12-at-5.05.38-PM-2.jpeg" alt="recuerdo 1"></div>
+            <div class="desc">Ese día pensé: “ok… algo aquí se siente diferente”¿Que puede pasar?.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="dot"></div>
+          <div class="card">
+            <div class="date">✨ Fecha 2</div>
+            <div class="title">El primer momento que marcó mi vida</div>
+            <div class="media"><img src="http://oport.mx/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-12-at-5.05.38-PM-3.jpeg" alt="recuerdo 2"></div>
+            <div class="desc">Recuerdas el momento de cuando fuimos al Pachuco, ¡Ay, dije vaya eres diferente! Y aunque no lo creas latio mi corazoncito, pero como no tengo imagenes de ese dia, pondre una random jajjaja.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="dot"></div>
+          <div class="card">
+            <div class="date">😂 Fecha 3</div>
+            <div class="title">Nuestra salida a Tehotihuacan</div>
+            <div class="media"><img src="http://oport.mx/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-12-at-5.05.38-PM-4.jpeg"></div>
+            <div class="desc">Aunque al inicio iba a ser diferente decidi salir del coche e ir contigo a todos lados, nos divertimos, e inclusive, nos quedamos en la noche y eso fue genial porque fue nuestro primer viaje a carrterea y lo ame</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="dot"></div>
+          <div class="card">
+            <div class="date">💌 Fecha 4</div>
+            <div class="title">Nuestra 1era cagada JAJAJAJA</div>
+            <div class="media"><img src="http://oport.mx/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-12-at-3.34.34-PM.jpeg" alt="recuerdo 4"></div>
+            <div class="desc">Cuando salimos a pachuca juntos y dimos un carreterazo enorme jajajja y me diverti, pero nos regañaron. ¿Te acuerdas?</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="dot"></div>
+          <div class="card">
+            <div class="date">🔮 Próximo</div>
+            <div class="title">Y lo que vendra, ¿Sabes?</div>
+            <div class="media"><img src="http://oport.mx/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-12-at-5.05.39-PM-1.jpeg" alt="recuerdo 5"></div>
+            <div class="desc">Te prometo que estare siempre para ti, dandonte una sonrisa de aliento cuando mas lo necesites y abrazandote cuando no puedas mas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timelineCta">
+        <button class="ghost" id="btnRestart">Volver al inicio</button>
+        <button class="primary" id="btnEnd">Listo 💘</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Audios -->
+  <audio id="bg" preload="auto" src="http://oport.mx/wp-content/uploads/2026/02/Keane-Everybodys-Changing-Official-Music-Video.mp3" loop></audio>
+  <audio id="voice" preload="auto"></audio>
+  <audio id="crash" preload="auto" src="http://oport.mx/wp-content/uploads/2026/02/Efecto-de-sonido-Vidrio-rotobroken-glass-sound-effect.mp3"></audio>
+
+  <script>
+    // ===== Screens =====
+    const sIntro = document.getElementById('sIntro');
+    const sLetter = document.getElementById('sLetter');
+    const sGame = document.getElementById('sGame');
+    const sTimeline = document.getElementById('sTimeline');
+
+    function show(screen){
+      [sIntro, sLetter, sGame, sTimeline].forEach(s => s.classList.remove('active'));
+      screen.classList.add('active');
+    }
+
+    // ===== Audio =====
+    const bg = document.getElementById('bg');
+    const voice = document.getElementById('voice');
+    const crash = document.getElementById('crash');
+    const soundBtn = document.getElementById('soundBtn');
+    let soundOn = false;
+
+    async function ensureMusic(){
+      try{
+        bg.volume = 0.32;
+        await bg.play();
+        soundOn = true;
+        soundBtn.textContent = "🔊";
+      }catch(e){
+        soundOn = false;
+        soundBtn.textContent = "🔇";
+        console.log("BG bloqueado hasta interacción:", e);
+      }
+    }
+
+    soundBtn.addEventListener('click', async ()=>{
+      if(!soundOn){
+        await ensureMusic();
+      }else{
+        bg.pause();
+        soundOn = false;
+        soundBtn.textContent = "🔇";
+      }
+    });
+
+    // ===== Intro -> Carta =====
+    document.getElementById('btnIntro').addEventListener('click', async ()=>{
+      await ensureMusic();
+      show(sLetter);
+    });
+
+    // ===== Carta -> Juego =====
+    const toGame = async ()=>{
+      await ensureMusic();
+      show(sGame);
+      setTimeout(()=> initGame(), 60);
+    };
+    document.getElementById('btnToGame').addEventListener('click', toGame);
+    document.getElementById('btnToGame2').addEventListener('click', toGame);
+
+    // ===== Juego =====
+    const playfield = document.getElementById('playfield');
+    const orb = document.getElementById('orb');
+    const punch = document.getElementById('punch');
+    const finalBox = document.getElementById('final');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let tries = 0;
+    let locked = false;
+    let inited = false;
+
+    const MAX_TRIES = 18; // súbelo a 25 si quieres más
+
+    // ✅ Tu voz en 3 momentos
+    const MID = Math.floor(MAX_TRIES/2);
+    const beats = new Set([1, MID, MAX_TRIES-2]);
+    const beatClips = {
+      1: "http://oport.mx/wp-content/uploads/2026/02/WhatsApp-Ptt-2026-02-12-at-5.23.16-PM.ogg",
+      [MID]: "mitad.mp3",
+      [MAX_TRIES-2]: "final.mp3"
+    };
+
+    function setPunch(text){
+      if(!text){ punch.hidden = true; punch.textContent = ""; return; }
+      punch.hidden = false; punch.textContent = text;
+    }
+
+    function addClassTemp(el, cls, ms=450){
+      el.classList.add(cls);
+      setTimeout(()=>el.classList.remove(cls), ms);
+    }
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    // ✅ tamaño MUY variable
+    function sizeForTry(t){
+      const progress = (t-1) / MAX_TRIES;      // 0..1
+      const base = 120 - (progress * 70);      // 120 -> 50
+      const wobble = (Math.random() * 28) - 14; // -14..14
+      const size = Math.max(44, Math.min(130, base + wobble));
+      return Math.round(size);
+    }
+
+    function sparks(n=8){
+      const rect = orb.getBoundingClientRect();
+      const parent = playfield.getBoundingClientRect();
+      const x0 = rect.left - parent.left + rect.width/2;
+      const y0 = rect.top  - parent.top  + rect.height/2;
+      const colors = ['#ff5aa8','#ffd166','#06d6a0','#4cc9f0','#b5179e','#ff7aa2'];
+
+      for(let i=0;i<n;i++){
+        const s = document.createElement('div');
+        s.className = 'spark';
+        s.style.left = x0 + 'px';
+        s.style.top  = y0 + 'px';
+        const dx = (Math.random()*2 - 1) * 90;
+        const dy = (Math.random()*2 - 1) * 90;
+        s.style.setProperty('--dx', dx + 'px');
+        s.style.setProperty('--dy', dy + 'px');
+        s.style.background = colors[Math.floor(Math.random()*colors.length)];
+        playfield.appendChild(s);
+        s.addEventListener('animationend', ()=> s.remove());
+      }
+    }
+
+    function moveOrb(t){
+      const rect = playfield.getBoundingClientRect();
+      const pad = 18;
+      const size = sizeForTry(t);
+
+      const maxX = rect.width - size - pad;
+      const maxY = rect.height - size - pad;
+      const topSafe = 120;
+
+      const chaos = Math.min(1, (t-1) / MAX_TRIES);
+      const biasCorner = (t >= 13);
+
+      let x, y;
+      if(biasCorner && Math.random() < 0.55){
+        const corners = [
+          [pad, topSafe],
+          [maxX, topSafe],
+          [pad, maxY],
+          [maxX, maxY],
+        ];
+        const c = corners[Math.floor(Math.random()*corners.length)];
+        x = c[0]; y = c[1];
+      }else{
+        x = rand(pad, Math.max(pad, maxX));
+        y = rand(topSafe, Math.max(topSafe, maxY));
+      }
+
+      orb.style.width  = size + "px";
+      orb.style.height = size + "px";
+      orb.style.left = x + "px";
+      orb.style.top  = y + "px";
+
+      const fast = 220 - Math.floor(140 * chaos); // 220 -> 80
+      orb.style.transition = `left ${fast}ms ease, top ${fast}ms ease, width 140ms ease, height 140ms ease, transform .12s ease, filter .2s ease`;
+
+      // ✅ al final casi teleporta
+      if(t >= MAX_TRIES - 4){
+        orb.style.transition = `left 60ms linear, top 60ms linear, width 120ms ease, height 120ms ease, transform .12s ease`;
+      }
+    }
+
+    async function playBeat(t){
+      const file = beatClips[t];
+      if(!file) return;
+
+      const prev = bg.volume;
+      bg.volume = 0.12;
+
+      voice.pause();
+      voice.currentTime = 0;
+      voice.src = file;
+      voice.onended = () => { bg.volume = prev; };
+
+      try{
+        voice.volume = 1.0;
+        await voice.play();
+      }catch(e){
+        bg.volume = prev;
+        console.log("Beat voz no sonó:", e);
+      }
+    }
+
+    function spawnShards(){
+      const count = 9;
+      for(let i=0;i<count;i++){
+        const sh = document.createElement('div');
+        sh.className = 'shard';
+        const dx = (Math.random()*2 - 1) * 130;
+        const dy = (Math.random()*2 - 1) * 130;
+        const rot = (Math.random()*2 - 1) * 280 + "deg";
+        sh.style.setProperty('--dx', dx + "px");
+        sh.style.setProperty('--dy', dy + "px");
+        sh.style.setProperty('--rot', rot);
+        sh.style.left = "50%";
+        sh.style.top = "50%";
+        sh.style.transform = "translate(-50%,-50%)";
+        orb.appendChild(sh);
+        sh.addEventListener('animationend', ()=> sh.remove());
+      }
+    }
+
+    async function playCrash(){
+      try{
+        crash.pause();
+        crash.currentTime = 0;
+        crash.volume = 0.9;
+        await crash.play();
+      }catch(e){
+        console.log("Crash no pudo sonar:", e);
+      }
+    }
+
+    function resetGame(){
+      tries = 0;
+      locked = false;
+      setPunch("");
+      finalBox.hidden = true;
+      orb.style.display = "";
+      orb.classList.remove('redFav','blueFav','broken');
+      orb.innerHTML = "";
+      playfield.classList.remove('crazy');
+      moveOrb(1);
+    }
+
+    async function breakOrb(){
+      locked = true;
+
+      // apaga pantalla loca
+      playfield.classList.remove('crazy');
+
+      voice.pause(); voice.currentTime = 0;
+
+      await playCrash();
+      spawnShards();
+
+      orb.classList.add('broken');
+      addClassTemp(orb, 'shake', 350);
+
+      const rect = playfield.getBoundingClientRect();
+      const size = 62;
+      orb.style.width = size + "px";
+      orb.style.height = size + "px";
+      orb.style.left = (rect.width - size)/2 + "px";
+      orb.style.top  = (rect.height - size)/2 - 80 + "px";
+
+      setTimeout(()=>{
+        orb.style.filter = "grayscale(.2) brightness(.95)";
+      }, 250);
+
+      finalBox.hidden = false;
+    }
+
+    function initGame(){
+      if(inited) { resetGame(); return; }
+      inited = true;
+      resetGame();
+    }
+
+    window.addEventListener('resize', ()=>{
+      if(sGame.classList.contains('active') && !locked) moveOrb(tries || 1);
+    });
+
+    orb.addEventListener('pointerdown', (e)=>{
+      e.preventDefault();
+      if(locked) return;
+
+      tries++;
+      setPunch("");
+
+      // ✅ activa “pantalla loca” cerca del final
+      if(tries >= MAX_TRIES - 6) playfield.classList.add('crazy');
+      else playfield.classList.remove('crazy');
+
+      // ✅ voz en beats
+      if(beats.has(tries)) playBeat(tries);
+
+      // 1..(MAX_TRIES-2): sin texto
+      if(tries <= MAX_TRIES - 2){
+        if(tries <= 6) addClassTemp(orb, 'pop', 280);
+        else if(tries <= 12) addClassTemp(orb, 'wiggle', 450);
+        else addClassTemp(orb, 'pop', 280);
+
+        const particles = tries <= 6 ? 8 : tries <= 12 ? 12 : 18;
+        sparks(particles);
+
+        if(navigator.vibrate){
+          if(tries <= 6) navigator.vibrate(15);
+          else if(tries <= 12) navigator.vibrate(25);
+          else navigator.vibrate([18,18]);
+        }
+
+        moveOrb(tries);
+        return;
+      }
+
+      // (MAX_TRIES-1): ROJO
+      if(tries === MAX_TRIES - 1){
+        orb.classList.remove('blueFav','broken');
+        orb.classList.add('redFav');
+        addClassTemp(orb, 'wiggle', 450);
+        sparks(22);
+        if(navigator.vibrate) navigator.vibrate(50);
+        setPunch("verga ese es mi color favorito JAJAJJA");
+        moveOrb(tries);
+        return;
+      }
+
+      // MAX_TRIES: AZUL + romper
+      if(tries === MAX_TRIES){
+        orb.classList.remove('redFav');
+        orb.classList.add('blueFav');
+        addClassTemp(orb, 'pop', 280);
+        sparks(26);
+        if(navigator.vibrate) navigator.vibrate([30,30,30]);
+        setPunch("Ok… este es TU color favorito 😌");
+        setTimeout(()=> breakOrb(), 220);
+      }
+    });
+
+    // Juego -> Timeline
+    nextBtn.addEventListener('click', async ()=>{
+      await ensureMusic();
+      finalBox.hidden = true;
+      orb.style.display = "none";
+      setPunch("");
+      show(sTimeline);
+
+      // Reinicia animaciones por si vuelves
+      document.querySelectorAll('.event').forEach(ev=>{
+        ev.style.animation = 'none';
+        void ev.offsetHeight;
+        ev.style.animation = '';
+      });
+    });
+
+    // Timeline botones
+    document.getElementById('btnRestart').addEventListener('click', ()=> show(sIntro));
+    document.getElementById('btnEnd').addEventListener('click', ()=> alert("💘 Fin (por ahora)."));
+  </script>
+</body>
+</html>
